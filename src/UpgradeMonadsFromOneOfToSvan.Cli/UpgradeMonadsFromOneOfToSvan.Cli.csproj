@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>upgrade-monads</AssemblyName>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>upgrade-monads</ToolCommandName>
+    <PackageId>UpgradeMonadsFromOneOfToSvan</PackageId>
+    <Description>CLI to apply UpgradeMonadsFromOneOfToSvan analyzers/codefixes across a solution.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/svan-jansson/Svan.Monads</RepositoryUrl>
+    <NoWarn>$(NoWarn);NU1903</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Build.Locator" Version="1.7.8" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.10.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="4.10.0" />
+    <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UpgradeMonadsFromOneOfToSvan.Analyzers\UpgradeMonadsFromOneOfToSvan.Analyzers.csproj" />
+  </ItemGroup>
+</Project>

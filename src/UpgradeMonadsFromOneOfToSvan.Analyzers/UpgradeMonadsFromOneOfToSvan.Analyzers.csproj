@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>UpgradeMonadsFromOneOfToSvan.Analyzers</AssemblyName>
+    <PackageId>UpgradeMonadsFromOneOfToSvan.Analyzers</PackageId>
+    <Authors>YourName</Authors>
+    <Company>YourCompany</Company>
+    <Description>Roslyn analyzers and code fixes to upgrade from OneOf.Monads to Svan.Monads v2.x.</Description>
+    <PackageTags>roslyn;analyzer;codefix;svan.monads;oneof.monads;upgrade</PackageTags>
+    <RepositoryUrl>https://github.com/svan-jansson/Svan.Monads</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.3.4" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.10.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.10.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.Common" Version="4.10.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.pack.md" Pack="true" PackagePath="/" />
+    <None Include="..\UpgradeMonadsFromOneOfToSvan.Analyzers\analyzers.props" Pack="true" PackagePath="build/$(PackageId).props" />
+    <None Include="..\UpgradeMonadsFromOneOfToSvan.Analyzers\analyzers.targets" Pack="true" PackagePath="build/$(PackageId).targets" />
+    <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+</Project>
